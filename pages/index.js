@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import FesteBanner from '../components/FesteBanner'
 import Carousel from '../components/Carousel'
 import ReservationForm from '../components/ReservationForm'
 import PrenotaOraButton from '../components/PrenotaOraButton'
@@ -110,6 +111,7 @@ export default function Home() {
       </Head>
       
       <Header />
+      <FesteBanner />
       
       <div>
         <Carousel />

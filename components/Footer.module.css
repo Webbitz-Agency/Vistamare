@@ -300,3 +300,7 @@
   grid-column: 1 / -1;
   grid-row: 4;
 }
+/* Giorni di apertura: se va a capo, divide la riga in modo bilanciato */
+.days {
+  text-wrap: balance;
+}

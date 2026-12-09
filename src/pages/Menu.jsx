@@ -40,43 +40,41 @@ const menuData = {
     dishes: [
       {
         id: 1,
-        name: "Mazzancolle locale marinata",
+        name: "Crudo di orata",
         description:
-          "Mazzancolle locale marinata su specchio di datterino giallo e sentori di macchia mediterranea all'elicriso",
-        price: "€20",
-        allergens: ["crostacei"]
-      },
-      {
-        id: 2,
-        name: "Rosa di palamita",
-        description:
-          "Rosa di palamita: battuta al coltello su tappeto di petali di maggio e gocce di rugiada al lime",
-        price: "€20",
+          "Crudo di orata, caviale di salmone e acqua di peperoni grigliati",
+        price: "€24",
         allergens: ["pesce"]
       },
       {
-        id: 3,
-        name: "Capesante scottate",
+        id: 2,
+        name: "Polpa di scampi al gratin",
         description:
-          "Capesante scottate sulla carbonella, fondo di cozze del Tirreno e clorofilla di prezzemolo",
-        price: "€22",
-        allergens: ["pesce", "molluschi"]
+          "Polpa di scampi al gratin, profumo di limone e indivia alla piastra",
+        price: "€26",
+        allergens: ["glutine", "crostacei"]
+      },
+      {
+        id: 3,
+        name: "Tre capesante",
+        description: "Tre capesante, tre cotture e tre sapori",
+        price: "€24",
+        allergens: ["molluschi"]
       },
       {
         id: 4,
-        name: "Nido di rombo o passera di mare",
-        description:
-          "Nido di rombo o passera di mare alla julienne con infusione acida al limone e pepe bianco",
-        price: "€20",
+        name: "Zuppetta di ali di razza",
+        description: "Zuppetta di ali di razza e verza",
+        price: "€22",
         allergens: ["pesce"]
       },
       {
         id: 5,
-        name: "Carpaccio di scorfano e anatra",
+        name: "Uovo pochè e gamberi",
         description:
-          "Carpaccio di scorfano e anatra con nespole e ciliegie di ricotta vaccina",
-        price: "€24",
-        allergens: ["pesce", "latte"]
+          "Uovo pochè, carpaccio di gamberi e crema di broccoli al burro di alpeggio",
+        price: "€25",
+        allergens: ["crostacei", "uova", "latte"]
       }
     ]
   },
@@ -85,43 +83,38 @@ const menuData = {
     dishes: [
       {
         id: 6,
-        name: "Bottoni «Scrigno di mare»",
-        description:
-          "Bottoni di pasta all'uovo «Scrigno di mare» al riccio puro in guazzetto di ristretto di scoglio",
-        price: "€26",
-        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
-      },
-      {
-        id: 7,
-        name: "Fettuccine all'acqua di mare",
-        description:
-          "Fettuccine all'acqua di mare: pasta fresca con sentori di alghe brune e scorfano locale",
-        price: "€25",
+        name: "Tagliatelle al muggine",
+        description: "Tagliatelle di semola al muggine Gargia D'Oro",
+        price: "€20",
         allergens: ["glutine", "pesce"]
       },
       {
+        id: 7,
+        name: "Ravioli di riccio",
+        description: "Ravioli ripieni di riccio e.. riccio, riccio, riccio",
+        price: "€28",
+        allergens: ["glutine", "molluschi"]
+      },
+      {
         id: 8,
-        name: "Paccheri dei Maestri Gragnanesi",
-        description:
-          "Paccheri dei Maestri Gragnanesi in guazzetto di pescato e pomodorini del Piennolo",
-        price: "€24",
+        name: "Lasagnetta di zucca e rombo",
+        description: "Lasagnetta di zucca e rombo",
+        price: "€26",
         allergens: ["glutine", "pesce"]
       },
       {
         id: 9,
-        name: "Lasagnetta aperta",
-        description:
-          "Lasagnetta aperta di pasta fresca all'uovo con vongole, mazzancolle e julienne di calamari",
-        price: "€26",
-        allergens: ["glutine", "crostacei", "uova", "molluschi"]
+        name: "Malfatti con conchiglie di mare",
+        description: "Malfatti con conchiglie di mare",
+        price: "€25",
+        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
       },
       {
         id: 10,
-        name: "Risotto Riserva «San Massimo»",
-        description:
-          "Risotto Riserva «San Massimo», fondo di volatile e cannolicchi di nassa",
-        price: "€25",
-        allergens: ["molluschi"]
+        name: "Spaghetto al ragno",
+        description: "Spaghetto quadrato Barilla Al Bronzo al ragno locale",
+        price: "€24",
+        allergens: ["glutine", "pesce"]
       }
     ]
   },
@@ -130,41 +123,40 @@ const menuData = {
     dishes: [
       {
         id: 11,
-        name: "Assoluto di seppia",
-        description: "Assoluto di seppia e il suo inchiostro",
-        price: "€22",
-        allergens: ["pesce", "molluschi"]
-      },
-      {
-        id: 12,
-        name: "L'Essenza",
-        description:
-          "L'Essenza: sashimi di pescato locale in purezza, sale integrale e olio monocultivar",
-        price: "€28",
+        name: "Rana pescatrice al Piennolo",
+        description: "Rana pescatrice con salsa di pomodorino del Piennolo",
+        price: "€24",
         allergens: ["pesce"]
       },
       {
-        id: 13,
-        name: "Trancio di rombo o passera di mare",
+        id: 12,
+        name: "Calamaretti ripieni",
         description:
-          "Trancio di rombo chiodato o passera di mare alla brace di legna con giardino di agretti al vapore",
-        price: "€25",
+          "Calamaretti locali ripieni di mazzancolle locali, cozze e il suo nero",
+        price: "€28",
+        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
+      },
+      {
+        id: 13,
+        name: "Euforia: anatra e polpo",
+        description:
+          "Euforia: anatra alla brace e tentacolo di polpo croccante",
+        price: "€26",
         allergens: ["pesce"]
       },
       {
         id: 14,
-        name: "Ala di razza in tempura",
+        name: "Filetto di spigola alla piastra",
         description:
-          "Ala di razza in tempura croccante e specchio di acqua di peperone arrostito",
+          "Filetto di spigola alla piastra con le verdi verdure di stagione",
         price: "€24",
-        allergens: ["glutine", "pesce"]
+        allergens: ["pesce"]
       },
       {
         id: 15,
-        name: "Coda di ombrina scottata",
-        description:
-          "Coda di ombrina scottata, velo di lardo di Colonnata e il suo fondo",
-        price: "€26",
+        name: "Zuppetta di scorfano",
+        description: "Zuppetta di scorfano locale",
+        price: "€32",
         allergens: ["pesce"]
       },
       {
@@ -322,7 +314,7 @@ const Menu = () => {
               Il menù degustazione viene servito per tutti i componenti del tavolo.
               </p>
             </ScrollReveal>
-            <p className={styles.priceHighlight} style={{fontStyle: "italic"}}>80€ vini esclusi</p>
+            <p className={styles.priceHighlight} style={{fontStyle: "italic"}}>90€ vini esclusi</p>
           </div>
         </div>
       </section>

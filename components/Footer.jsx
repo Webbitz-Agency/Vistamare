@@ -52,7 +52,7 @@ export default function Footer() {
         {/* Orari */}
         <div className={styles.column}>
           <h3>Orari</h3>
-          <p>Lunedì - Domenica:</p>
+          <p className={styles.days}>Lun, Mar, Mer, Gio, Ven, Sab, Dom:</p>
           <p>12:30 - 14:30</p>
           <p>19:30 - 22:00</p>
         </div>

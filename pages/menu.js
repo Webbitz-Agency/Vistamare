@@ -8,6 +8,7 @@ import { BsChevronDown, BsChevronUp, BsArrowLeftShort, BsArrowRightShort, BsX } 
 import TripAdvisorReviews from '../components/TripAdvisorReviews';
 import AnimatedText from '../components/AnimatedText';
 import ScrollReveal from '../components/ScrollReveal';
+import FesteBanner, { FESTE_PERIODO, useFesteAttive } from '../components/FesteBanner';
 
 // Percorsi delle immagini per gli allergeni
 const allergensIcons = {
@@ -29,43 +30,41 @@ const menuData = {
     dishes: [
       {
         id: 1,
-        name: "Mazzancolle locale marinata",
+        name: "Crudo di orata",
         description:
-          "Mazzancolle locale marinata su specchio di datterino giallo e sentori di macchia mediterranea all'elicriso",
-        price: "€20",
-        allergens: ["crostacei"]
-      },
-      {
-        id: 2,
-        name: "Rosa di palamita",
-        description:
-          "Rosa di palamita: battuta al coltello su tappeto di petali di maggio e gocce di rugiada al lime",
-        price: "€20",
+          "Crudo di orata, caviale di salmone e acqua di peperoni grigliati",
+        price: "€24",
         allergens: ["pesce"]
       },
       {
-        id: 3,
-        name: "Capesante scottate",
+        id: 2,
+        name: "Polpa di scampi al gratin",
         description:
-          "Capesante scottate sulla carbonella, fondo di cozze del Tirreno e clorofilla di prezzemolo",
-        price: "€22",
-        allergens: ["pesce", "molluschi"]
+          "Polpa di scampi al gratin, profumo di limone e indivia alla piastra",
+        price: "€26",
+        allergens: ["glutine", "crostacei"]
+      },
+      {
+        id: 3,
+        name: "Tre capesante",
+        description: "Tre capesante, tre cotture e tre sapori",
+        price: "€24",
+        allergens: ["molluschi"]
       },
       {
         id: 4,
-        name: "Nido di rombo o passera di mare",
-        description:
-          "Nido di rombo o passera di mare alla julienne con infusione acida al limone e pepe bianco",
-        price: "€20",
+        name: "Zuppetta di ali di razza",
+        description: "Zuppetta di ali di razza e verza",
+        price: "€22",
         allergens: ["pesce"]
       },
       {
         id: 5,
-        name: "Carpaccio di scorfano e anatra",
+        name: "Uovo pochè e gamberi",
         description:
-          "Carpaccio di scorfano e anatra con nespole e ciliegie di ricotta vaccina",
-        price: "€24",
-        allergens: ["pesce", "latte"]
+          "Uovo pochè, carpaccio di gamberi e crema di broccoli al burro di alpeggio",
+        price: "€25",
+        allergens: ["crostacei", "uova", "latte"]
       }
     ]
   },
@@ -74,43 +73,38 @@ const menuData = {
     dishes: [
       {
         id: 6,
-        name: "Bottoni «Scrigno di mare»",
-        description:
-          "Bottoni di pasta all'uovo «Scrigno di mare» al riccio puro in guazzetto di ristretto di scoglio",
-        price: "€26",
-        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
-      },
-      {
-        id: 7,
-        name: "Fettuccine all'acqua di mare",
-        description:
-          "Fettuccine all'acqua di mare: pasta fresca con sentori di alghe brune e scorfano locale",
-        price: "€25",
+        name: "Tagliatelle al muggine",
+        description: "Tagliatelle di semola al muggine Gargia D'Oro",
+        price: "€20",
         allergens: ["glutine", "pesce"]
       },
       {
+        id: 7,
+        name: "Ravioli di riccio",
+        description: "Ravioli ripieni di riccio e.. riccio, riccio, riccio",
+        price: "€28",
+        allergens: ["glutine", "molluschi"]
+      },
+      {
         id: 8,
-        name: "Paccheri dei Maestri Gragnanesi",
-        description:
-          "Paccheri dei Maestri Gragnanesi in guazzetto di pescato e pomodorini del Piennolo",
-        price: "€24",
+        name: "Lasagnetta di zucca e rombo",
+        description: "Lasagnetta di zucca e rombo",
+        price: "€26",
         allergens: ["glutine", "pesce"]
       },
       {
         id: 9,
-        name: "Lasagnetta aperta",
-        description:
-          "Lasagnetta aperta di pasta fresca all'uovo con vongole, mazzancolle e julienne di calamari",
-        price: "€26",
-        allergens: ["glutine", "crostacei", "uova", "molluschi"]
+        name: "Malfatti con conchiglie di mare",
+        description: "Malfatti con conchiglie di mare",
+        price: "€25",
+        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
       },
       {
         id: 10,
-        name: "Risotto Riserva «San Massimo»",
-        description:
-          "Risotto Riserva «San Massimo», fondo di volatile e cannolicchi di nassa",
-        price: "€25",
-        allergens: ["molluschi"]
+        name: "Spaghetto al ragno",
+        description: "Spaghetto quadrato Barilla Al Bronzo al ragno locale",
+        price: "€24",
+        allergens: ["glutine", "pesce"]
       }
     ]
   },
@@ -119,41 +113,40 @@ const menuData = {
     dishes: [
       {
         id: 11,
-        name: "Assoluto di seppia",
-        description: "Assoluto di seppia e il suo inchiostro",
-        price: "€22",
-        allergens: ["pesce", "molluschi"]
-      },
-      {
-        id: 12,
-        name: "L'Essenza",
-        description:
-          "L'Essenza: sashimi di pescato locale in purezza, sale integrale e olio monocultivar",
-        price: "€28",
+        name: "Rana pescatrice al Piennolo",
+        description: "Rana pescatrice con salsa di pomodorino del Piennolo",
+        price: "€24",
         allergens: ["pesce"]
       },
       {
-        id: 13,
-        name: "Trancio di rombo o passera di mare",
+        id: 12,
+        name: "Calamaretti ripieni",
         description:
-          "Trancio di rombo chiodato o passera di mare alla brace di legna con giardino di agretti al vapore",
-        price: "€25",
+          "Calamaretti locali ripieni di mazzancolle locali, cozze e il suo nero",
+        price: "€28",
+        allergens: ["glutine", "crostacei", "pesce", "molluschi"]
+      },
+      {
+        id: 13,
+        name: "Euforia: anatra e polpo",
+        description:
+          "Euforia: anatra alla brace e tentacolo di polpo croccante",
+        price: "€26",
         allergens: ["pesce"]
       },
       {
         id: 14,
-        name: "Ala di razza in tempura",
+        name: "Filetto di spigola alla piastra",
         description:
-          "Ala di razza in tempura croccante e specchio di acqua di peperone arrostito",
+          "Filetto di spigola alla piastra con le verdi verdure di stagione",
         price: "€24",
-        allergens: ["glutine", "pesce"]
+        allergens: ["pesce"]
       },
       {
         id: 15,
-        name: "Coda di ombrina scottata",
-        description:
-          "Coda di ombrina scottata, velo di lardo di Colonnata e il suo fondo",
-        price: "€26",
+        name: "Zuppetta di scorfano",
+        description: "Zuppetta di scorfano locale",
+        price: "€32",
         allergens: ["pesce"]
       },
       {
@@ -228,8 +221,194 @@ const serviceItems = [
   }
 ];
 
+// Menu delle Feste: date e scadenza sono in components/FesteBanner.jsx
+const menuFeste = {
+  antipasti: {
+    title: "GLI ANTIPASTI",
+    dishes: [
+      {
+        id: "feste-1",
+        name: "Polpa di scampi al gratin",
+        description: "Polpa di scampi al gratin e indivia alla brace",
+        price: "€26"
+      },
+      {
+        id: "feste-2",
+        name: "Crudo di pescato locale",
+        description:
+          "Crudo di pescato locale, latte di mandorla salato e mandarino tardivo",
+        price: "€24"
+      },
+      {
+        id: "feste-3",
+        name: "Calamaro scottato",
+        description:
+          "Calamaro locale scottato, crema di topinambur arrosto e olio all'alloro",
+        price: "€24"
+      },
+      {
+        id: "feste-4",
+        name: "Insalata di mare delle feste",
+        description: "Insalata di mare delle feste",
+        price: "€26"
+      },
+      {
+        id: "feste-5",
+        name: "Mazzancolle agli agrumi",
+        description:
+          "Mazzancolle locali agli agrumi, puntarelle croccanti e bagna cauda leggera",
+        price: "€24"
+      }
+    ]
+  },
+  primi: {
+    title: "I PRIMI",
+    dishes: [
+      {
+        id: "feste-6",
+        name: "Tortelli di cernia in brodo",
+        description:
+          "Tortelli ripieni di cernia in brodo affumicato ai pesci di scoglio",
+        price: "€25"
+      },
+      {
+        id: "feste-7",
+        name: "Spaghettone alle vongole",
+        description:
+          "Spaghettone trafilato al bronzo, vongole veraci e datterino giallo del Piennolo",
+        price: "€24"
+      },
+      {
+        id: "feste-8",
+        name: "Risotto all'acqua di mare",
+        description:
+          "Risotto Carnaroli Riserva San Massimo mantecato all'acqua di mare, ricciola e cime di rapa",
+        price: "€28"
+      },
+      {
+        id: "feste-9",
+        name: "Malfatti al ragù di triglie",
+        description: "Malfatti e ragù di triglie di scoglio",
+        price: "€24"
+      },
+      {
+        id: "feste-10",
+        name: "Lasagnetta scampi e carciofi",
+        description:
+          "Lasagnetta aperta di pasta fresca, scampi e carciofi violetti",
+        price: "€26"
+      }
+    ]
+  },
+  secondi: {
+    title: "I SECONDI",
+    dishes: [
+      {
+        id: "feste-11",
+        name: "Ombrina in crosta di erbe",
+        description:
+          "Trancio di ombrina in crosta di erbe invernali, purè di sedano rapa e fondo di pesce",
+        price: "€26"
+      },
+      {
+        id: "feste-12",
+        name: "Rana pescatrice alla brace",
+        description:
+          "Rana pescatrice alla brace, lenticchie stufate e clorofilla di prezzemolo",
+        price: "€26"
+      },
+      {
+        id: "feste-13",
+        name: "Seppia ripiena",
+        description:
+          "Seppia ripiena alla mediterranea, crema di ceci e rosmarino",
+        price: "€28"
+      },
+      {
+        id: "feste-14",
+        name: "Triglia al vapore",
+        description:
+          "Triglia deliscata al vapore dolce, scarola brasata, uvetta, pinoli e olive taggiasche",
+        price: "€26"
+      },
+      {
+        id: "feste-15",
+        name: "Grigliata di pescato",
+        description:
+          "Grigliata contemporanea del pescato del giorno e patate novelle sotto cenere",
+        price: "€34"
+      }
+    ]
+  }
+};
+
+// Elenco piatti di una categoria, con apertura a fisarmonica della descrizione
+function DishCategory({ title, dishes, categoryIndex, expandedDish, onToggle }) {
+  return (
+    <motion.div
+      className={styles.categorySection}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        duration: 0.8,
+        delay: categoryIndex * 0.2,
+        ease: [0.22, 1, 0.36, 1]
+      }}
+    >
+      <h3 className={styles.categoryTitle}>{title}</h3>
+      <div className={styles.categoryDishes}>
+        {dishes.map((dish, index) => (
+          <motion.div
+            key={dish.id}
+            className={styles.proposteItem}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.6,
+              delay: (categoryIndex * 0.1) + (index * 0.1),
+              ease: [0.22, 1, 0.36, 1]
+            }}
+          >
+            <div
+              className={styles.proposteHeader}
+              onClick={() => onToggle(dish.id)}
+            >
+              <h3 className={styles.proposteName}>{dish.name}</h3>
+              <span className={styles.propostePrice}>{dish.price}</span>
+              <button className={styles.expandButton} aria-label={`Descrizione di ${dish.name}`}>
+                {expandedDish === dish.id ? <BsChevronUp /> : <BsChevronDown />}
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {expandedDish === dish.id && (
+                <motion.div
+                  className={styles.proposteDetails}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className={styles.detailsContainer}>
+                    <div className={styles.dishInfo}>
+                      <p className={styles.proposteDescription}>{dish.description}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Menu() {
   const [expandedDish, setExpandedDish] = useState(null);
+  const showFeste = useFesteAttive();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -321,7 +500,10 @@ export default function Menu() {
         />
       </Head>
       <Header />
-      
+
+      {/* Fascia-link al Menu delle Feste */}
+      <FesteBanner />
+
       {/* Sezione menu degustazione */}
       <section className={styles.degustazioneSection} style={{height: "600px"}}>
         <div className={styles.imagePart}>
@@ -350,7 +532,7 @@ export default function Menu() {
               Il menù degustazione viene servito per tutti i componenti del tavolo.
               </p>
             </ScrollReveal>
-            <p className={styles.priceHighlight} style={{fontStyle: "italic"}}>80€ vini esclusi</p>
+            <p className={styles.priceHighlight} style={{fontStyle: "italic"}}>90€ vini esclusi</p>
           </div>
         </div>
       </section>
@@ -429,70 +611,41 @@ export default function Menu() {
         </div>
       </section>
 
+      {/* Menu delle Feste (si nasconde da solo dopo FESTE_FINE) */}
+      {showFeste && (
+        <section id="menu-feste" className={styles.festeSection}>
+          <div className={styles.festeIntro}>
+            <h2 className={styles.festeTitle}>Menu delle Feste</h2>
+            <p className={styles.festePeriodo}>{FESTE_PERIODO}</p>
+          </div>
+          <div className={styles.proposteList}>
+            {Object.entries(menuFeste).map(([category, { title, dishes }], categoryIndex) => (
+              <DishCategory
+                key={category}
+                title={title}
+                dishes={dishes}
+                categoryIndex={categoryIndex}
+                expandedDish={expandedDish}
+                onToggle={toggleDish}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Elenco delle proposte */}
       <section className={styles.proposteSection}>
         <h2 className={styles.proposteTitle}>Menu "À la carte"</h2>
         <div className={styles.proposteList}>
           {Object.entries(menuData).map(([category, { title, dishes }], categoryIndex) => (
-            <motion.div 
-              key={category} 
-              className={styles.categorySection}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ 
-                duration: 0.8,
-                delay: categoryIndex * 0.2,
-                ease: [0.22, 1, 0.36, 1]
-              }}
-            >
-              <h3 className={styles.categoryTitle}>{title}</h3>
-              <div className={styles.categoryDishes}>
-                {dishes.map((dish, index) => (
-                  <motion.div 
-                    key={dish.id} 
-                    className={styles.proposteItem}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ 
-                      duration: 0.6,
-                      delay: (categoryIndex * 0.1) + (index * 0.1),
-                      ease: [0.22, 1, 0.36, 1]
-                    }}
-                  >
-                    <div 
-                      className={styles.proposteHeader} 
-                      onClick={() => toggleDish(dish.id)}
-                    >
-                      <h3 className={styles.proposteName}>{dish.name}</h3>
-                      <span className={styles.propostePrice}>{dish.price}</span>
-                      <button className={styles.expandButton}>
-                        {expandedDish === dish.id ? <BsChevronUp /> : <BsChevronDown />}
-                      </button>
-                    </div>
-
-                    <AnimatePresence>
-                      {expandedDish === dish.id && (
-                        <motion.div
-                          className={styles.proposteDetails}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <div className={styles.detailsContainer}>
-                            <div className={styles.dishInfo}>
-                              <p className={styles.proposteDescription}>{dish.description}</p>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+            <DishCategory
+              key={category}
+              title={title}
+              dishes={dishes}
+              categoryIndex={categoryIndex}
+              expandedDish={expandedDish}
+              onToggle={toggleDish}
+            />
           ))}
         </div>
 

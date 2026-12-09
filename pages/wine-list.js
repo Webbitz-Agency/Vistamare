@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import FesteBanner from '../components/FesteBanner'
 import styles from '../src/pages/WineList.module.css'
 import AnimatedText from '../components/AnimatedText'
 import ScrollReveal from '../components/ScrollReveal'
@@ -96,6 +97,7 @@ export default function WineList() {
       </Head>
       
       <Header />
+      <FesteBanner />
       
       {/* Sezione principale - struttura identica a Menu.jsx */}
       <section className={styles.degustazioneSection} style={{height: "600px"}}>
