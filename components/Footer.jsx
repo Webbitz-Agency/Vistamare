@@ -52,9 +52,10 @@ export default function Footer() {
         {/* Orari */}
         <div className={styles.column}>
           <h3>Orari</h3>
-          <p className={styles.days}>Lun, Mar, Mer, Gio, Ven, Sab, Dom:</p>
+          <p className={styles.days}>Lun, Mer, Gio, Ven, Sab, Dom:</p>
           <p>12:30 - 14:30</p>
           <p>19:30 - 22:00</p>
+          <p>Mar: chiuso</p>
         </div>
 
         {/* Mappa Mobile - con stile inline per forzare la visualizzazione */}
@@ -131,7 +132,7 @@ export default function Footer() {
         <div className={styles.legalLinksFull}>
           <a href="/privacypolicy">Privacy Policy</a>
           <a href="/cookiepolicy">Cookie Policy</a>
-          <a href="#" onClick={() => window.openCookieModal()}>Gestisci cookie</a>
+          <a href="#" onClick={(e) => { e.preventDefault(); if (typeof window.openCookieModal === 'function') window.openCookieModal(); }}>Gestisci cookie</a>
           <a href="https://webbitz.it" target="_blank" rel="noopener noreferrer">Sito realizzato da Webbitz</a>
         </div>
       </div>
